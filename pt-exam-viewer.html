@@ -2984,13 +2984,11 @@
     if (sub)  sub.textContent = 'パスワードを入力してください';
     if (input) { input.disabled = false; input.focus(); }
     if (btn)   { btn.disabled = false; btn.textContent = 'ログイン'; }
-    // 準備前に正解を入力していたら自動ログイン
+    // 認証済み（入力が正解 / 前回セッションで認証済み）なら自動ログイン。
+    // 入力欄を読み直すと、セッション復帰時は空欄なので必ず失敗していた。
     if (_loginPending || _pwVerified) {
-      const val = input ? input.value.trim() : '';
-      if (val === PW) {
-        _loginPending = false;
-        setTimeout(_doLogin, 100);
-      }
+      _loginPending = false;
+      setTimeout(_doLogin, 100);
     }
   }
 </script>
@@ -6472,6 +6470,7 @@ ${imgRelXml}
     // await を挟んだ後に window.open するとiOSではブロックされるため、最初に開く。
     const w = window.open('', '_blank');
     if (!w) {
+      filteredData = _origFDpdf;   // 絞り込み状態を元に戻してから抜ける
       alert('ポップアップがブロックされています。\nアドレスバー付近の「許可」をクリックして再度お試しください。');
       return;
     }
@@ -6502,7 +6501,9 @@ ${imgRelXml}
       const apLeavesArr = [...new Set(filteredData.map(q=>_apLeafMap.get(q.id)?.leaf).filter(Boolean))].sort();
       const apGroupStr  = apGroupsArr.join('・');
       const apLeafFn    = apLeavesArr.length <= 2 ? apLeavesArr.join('・') : `${apLeavesArr[0]}他`;
+      const apLeafCover = apLeavesArr.length <= 4 ? apLeavesArr.join('・') : `${apLeavesArr[0]}ほか${apLeavesArr.length-1}項目`;
       const subFArr     = [...new Set(filteredData.flatMap(q=>q.new_sub_fields||[]).filter(Boolean))].sort();
+      const subFCover   = subFArr.length <= 4 ? subFArr.join('・') : `${subFArr[0]}ほか${subFArr.length-1}項目`;
       const subFFn      = subFArr.length === 0 ? '' : subFArr.length <= 2 ? subFArr.join('・') : `${subFArr[0]}他`;
       const fnField     = apGroupsArr.length ? apGroupStr : fieldStr;
       const fnDetail    = apLeavesArr.length ? apLeafFn : subFFn;
@@ -6797,7 +6798,7 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 <div class="cover">
   <div class="ct1">${similarMode ? 'PT国家試験（類似問題）' : 'PT国家試験'}</div>
   <div class="ct2">${similarMode ? '類似問題集' : '問　題　集'}</div>
-  <div class="cm">${categories?'【分類】　'+_e(categories)+'<br>':''}${fields?'【分野】　'+_e(fields)+'<br>':''}${sessions?'【試験回】　'+_e(sessions)+'<br>':''}</div>
+  <div class="cm">${categories?'【分類】　'+_e(categories)+'<br>':''}${apGroupStr?'【解剖・生理】　'+_e(apGroupStr)+(apLeafCover?'　▶　'+_e(apLeafCover):'')+'<br>':''}${(!apGroupStr&&fields)?'【分野】　'+_e(fields)+'<br>':''}${(!apGroupStr&&subFCover)?'【小分野】　'+_e(subFCover)+'<br>':''}${sessions?'【試験回】　'+_e(sessions)+'<br>':''}</div>
   <div class="cc">全　${filteredData.length}　問　（${wa?'解答付き':'解答なし'}）</div>
   <div class="cd">出力日：${_e(today)}</div>
 </div>
@@ -10788,7 +10789,7 @@ async function createSchedule() {
   });
 
   // localStorageに保存
-  const rec = JSON.parse(localStorage.getItem('ptScheduleList') || '[]');
+  const rec = _lsJSON('ptScheduleList');
   rec.unshift({ code, title, startDate, endDate, qpd, totalDays,
     skipCount: skipDates.length, createdAt: Date.now() });
   localStorage.setItem('ptScheduleList', JSON.stringify(rec.slice(0, 30)));
@@ -11021,7 +11022,7 @@ async function createQuizFromChecked() {
   const ids   = selected.map(q => q.id);
   const sig   = ids.join(',');
   // 配信ボタンを押し直すたびに別コードになり、学生が解いたQRと教員が見ているコードがずれる事故を防ぐ
-  const recent = JSON.parse(localStorage.getItem('ptQuizRecent') || '[]');
+  const recent = _lsJSON('ptQuizRecent');
   const dup = recent.find(r => r.sig === sig && Date.now() - (r.createdAt || 0) < 24 * 3600 * 1000);
   if (dup && confirm(`同じ問題のクイズがすでに配信中です（コード：${dup.code}）。\n\n` +
       `OK　　　→ そのクイズを表示する（学生の回答はこちらに集まります）\n` +
@@ -11042,6 +11043,17 @@ async function createQuizFromChecked() {
   localStorage.setItem('ptQuizRecent', JSON.stringify(recent.slice(0, 8)));
   openQuizTeacher();
   _showCreatedQuiz(code, title, scoreOnly);
+}
+
+// localStorage の中身が壊れていても配信機能が止まらないようにする
+function _lsJSON(key) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(v) ? v : [];
+  } catch(_) {
+    try { localStorage.removeItem(key); } catch(__) {}
+    return [];
+  }
 }
 
 function _quizScoreOnlyPref() {
@@ -11116,7 +11128,7 @@ async function createQuiz() {
     createdAt: Date.now(), isOpen:true, scoreOnly
   });
 
-  const recent = JSON.parse(localStorage.getItem('ptQuizRecent')||'[]');
+  const recent = _lsJSON('ptQuizRecent');
   recent.unshift({code, title, createdAt:Date.now()});
   localStorage.setItem('ptQuizRecent', JSON.stringify(recent.slice(0,8)));
 
@@ -11239,8 +11251,8 @@ function _renderResults(data, code) {
 }
 
 function _renderRecentQuizzes() {
-  const quizzes   = JSON.parse(localStorage.getItem('ptQuizRecent')  || '[]');
-  const schedules = JSON.parse(localStorage.getItem('ptScheduleList') || '[]');
+  const quizzes   = _lsJSON('ptQuizRecent');
+  const schedules = _lsJSON('ptScheduleList');
   const wrap = document.getElementById('qtmRecentWrap');
   if (!wrap) return;
   if (quizzes.length === 0 && schedules.length === 0) { wrap.innerHTML = ''; return; }
@@ -11281,12 +11293,12 @@ function _renderRecentQuizzes() {
       ['名前変更','#bae6fd', '#0c4a6e', () => {
         const t = prompt('新しい配信名を入力してください', r.title||'');
         if (t === null) return;
-        const list = JSON.parse(localStorage.getItem('ptScheduleList')||'[]');
+        const list = _lsJSON('ptScheduleList');
         if (list[i]) { list[i].title = t.trim() || list[i].title; localStorage.setItem('ptScheduleList', JSON.stringify(list)); _renderRecentQuizzes(); }
       }],
       ['削除',    '#fecaca', '#7f1d1d', () => {
         if (!confirm(`「${r.title||r.code}」を履歴から削除しますか？`)) return;
-        const list = JSON.parse(localStorage.getItem('ptScheduleList')||'[]');
+        const list = _lsJSON('ptScheduleList');
         list.splice(i, 1); localStorage.setItem('ptScheduleList', JSON.stringify(list)); _renderRecentQuizzes();
       }]
     );
@@ -11318,7 +11330,7 @@ function _renderRecentQuizzes() {
       ['結果を見る','#dbeafe','#1e3a8a', () => openResults(r.code, r.title)],
       ['削除',      '#fecaca','#7f1d1d', () => {
         if (!confirm(`「${r.title}」を履歴から削除しますか？`)) return;
-        const list = JSON.parse(localStorage.getItem('ptQuizRecent')||'[]');
+        const list = _lsJSON('ptQuizRecent');
         list.splice(i, 1); localStorage.setItem('ptQuizRecent', JSON.stringify(list)); _renderRecentQuizzes();
       }]
     );
