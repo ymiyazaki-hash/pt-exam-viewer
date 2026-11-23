@@ -6212,15 +6212,20 @@
 
       // データ行（行高固定600twips × 20行 = 100問/ページで改ページ）
       const ROWS_PER_PAGE = 20; // 20行 × 5グループ = 100問/ページ
-      const rowCount = Math.ceil(data.length / GRP);
-      const dataRows = Array.from({length: rowCount}, (_, r) => {
+      const PER_PAGE = ROWS_PER_PAGE * GRP;
+      // ページごとの行数：満杯なら20行、最後のページは「残り問題数÷5」行。
+      // 縦優先で並べるので、列の長さ＝そのページの行数にしないと途中の問題が抜ける（26問で問7〜20が消えていた）
+      const layout = [];
+      for (let p = 0; p * PER_PAGE < data.length; p++) {
+        const rows = Math.ceil(Math.min(PER_PAGE, data.length - p * PER_PAGE) / GRP);
+        for (let r = 0; r < rows; r++) layout.push({ p, r, rows });
+      }
+      const dataRows = layout.map(({ p, r: rowInPage, rows }, r) => {
         const bg = r % 2 === 0 ? 'FFFFFF' : 'EEF2F7';
-        const needsPageBreak = r > 0 && r % ROWS_PER_PAGE === 0;
+        const needsPageBreak = p > 0 && rowInPage === 0;
         const cells = Array.from({length: GRP}, (_, g) => {
-          // 縦優先：1列目=問1〜20、2列目=問21〜40 … (ページ内で列→行の順)
-          const pageNum   = Math.floor(r / ROWS_PER_PAGE);
-          const rowInPage = r % ROWS_PER_PAGE;
-          const idx       = pageNum * ROWS_PER_PAGE * GRP + rowInPage + g * ROWS_PER_PAGE;
+          // 縦優先：1列目=問1〜rows、2列目=その続き … (ページ内で列→行の順)
+          const idx = p * PER_PAGE + rowInPage + g * rows;
           const q   = data[idx];
           const pb  = needsPageBreak && g === 0;
           if (q) {
