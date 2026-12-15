@@ -166354,88 +166354,88 @@
   },
   {
     "id": "61A-23",
-    "text": "ロコモティブシンドローム（ロコモ）で正しいのはどれか。",
+    "text": "COPD の ADL 動作で最も息切れが生じやすいのはどれか。",
     "choices": [
-      "社会的な脆弱性を含む。",
-      "サルコペニアは一因となる。",
-      "ロコモ度には 5 段階がある。",
-      "診断には筋力測定が必須である。",
-      "ロコモーショントレーニング（ロコトレ）として閉眼でスクワットを行う。"
+      "食事",
+      "洗髪",
+      "排尿",
+      "歯磨き",
+      "ズボンの着脱"
     ],
     "explanations": [
-      "社会的な脆弱性を含む概念は「フレイル」です。",
-      "加齢に伴う筋肉量の減少（サルコペニア）は、ロコモティブシンドロームの主要な原因の一つです。",
-      "ロコモ度は1、2、3の3段階判定です。",
-      "ロコモの判定には「立ち上がりテスト」「2ステップテスト」「ロコモ25」を用い、筋力測定は必須ではありません。",
-      "ロコトレのスクワットは安全のため開眼で行うのが基本です。また片脚立ちも開眼で行います。"
+      "食事でも、早食いや食後の満腹で息切れすることはあるが、両腕を上げ続ける動作に比べると負担は小さい。",
+      "両腕を頭の高さに上げたまま反復して動かすため、呼吸補助筋が腕を支えるのに使われる。前かがみの姿勢や浴室の環境も重なり、最も息切れしやすい。",
+      "排尿は短時間で終わり、負担は比較的小さい。排泄で息切れしやすいのは、いきみを伴う排便である。",
+      "歯磨きは片手の動作が中心で、肘を台に置くなどの工夫もできるため、洗髪より負担は小さい。",
+      "ズボンの着脱は前かがみになるため息切れしやすい動作だが、腕を上げ続ける洗髪の方が生じやすい。"
     ],
-    "field": "リハ概",
+    "field": "内部",
     "category": "専門",
     "examSession": "第61回AM",
     "accuracyRate": 97.8,
     "lastSyncedAt": "2026-02-25T01:14:28.297Z",
     "answer": "2",
-    "explanation": "ロコモティブシンドローム（ロコモ）：運動器症候群で身体的（運動器）の脆弱性（社会的脆弱性はフレイルの概念）。サルコペニア（筋量・筋力低下）はロコモの主要な一因。ロコモ度は3段階（1・2・3）。診断には立ち上がりテスト・2ステップテスト・ロコモ25（筋力測定は必須ではない）。ロコトレは開眼片足立ち・スクワット（閉眼ではない）。",
+    "explanation": "COPD の息切れと ADL：息切れは、両腕を上げ続ける動作、前かがみの動作、息をこらえる動作で強くなりやすい。洗髪は両腕を上げたまま反復して動かすため、呼吸補助筋が腕の保持に使われ、最も息切れしやすい。片手ずつ洗う、肘を支える、休みを入れるなどの工夫を指導する。",
     "choiceExplanations": [
-      "1．×　社会的脆弱性はフレイルの概念（ロコモは運動器の脆弱性）×",
-      "2．〇　サルコペニアはロコモの一因となるため正しい〇",
-      "3．×　ロコモ度は3段階（1・2・3）（5段階は誤り）×",
-      "4．×　診断には立ち上がりテスト等を用い筋力測定は必須ではない×",
-      "5．×　ロコトレは開眼でのスクワット・片足立ち（閉眼では転倒リスク）×"
+      "1．×　食事でも、早食いや食後の満腹で息切れすることはあるが、両腕を上げ続ける動作に比べると負担は小さい。×",
+      "2．〇　両腕を頭の高さに上げたまま反復して動かすため、呼吸補助筋が腕を支えるのに使われる。前かがみの姿勢や浴室の環境も重なり、最も息切れしやすい。〇",
+      "3．×　排尿は短時間で終わり、負担は比較的小さい。排泄で息切れしやすいのは、いきみを伴う排便である。×",
+      "4．×　歯磨きは片手の動作が中心で、肘を台に置くなどの工夫もできるため、洗髪より負担は小さい。×",
+      "5．×　ズボンの着脱は前かがみになるため息切れしやすい動作だが、腕を上げ続ける洗髪の方が生じやすい。×"
     ],
     "references": [
       {
-        "book": "理学療法概説",
+        "book": "内部疾患理学療法学",
         "series": "標準理学療法学",
         "publisher": "医学書院",
         "year": "2023",
-        "page": "195"
+        "page": "17"
       },
       {
-        "book": "リハビリテーション管理学",
+        "book": "内科学",
         "series": "標準理学療法学・作業療法学",
         "publisher": "医学書院",
         "year": "2023",
-        "page": "169"
+        "page": "292"
       },
       {
-        "book": "地域理学療法学",
+        "book": "運動療法学各論",
         "series": "標準理学療法学",
         "publisher": "医学書院",
         "year": "2023",
-        "page": "100"
+        "page": "313"
       }
     ],
-    "explanationCreatedAt": "2026-06-13T15:57:25.628167+00:00",
+    "explanationCreatedAt": "2026-12-15T21:01:42",
     "new_fields": [
       "④内部障害"
     ],
     "new_sub_fields": [
-      "老年"
+      "呼吸器疾患・リハビリ"
     ],
     "_orig_field": [
-      "⑦ADL・地域リハ"
+      "④内部障害"
     ],
     "_orig_sub": [
-      "地域リハ・介護保険"
+      "呼吸器疾患"
     ],
     "ai_materials": {
       "similar_question": {
-        "text": "ロコモティブシンドローム（ロコモ）で正しいのはどれか。",
+        "text": "COPD 患者の息切れを軽減する動作の指導で適切なのはどれか。",
         "choices": [
-          "サルコペニアはロコモの一因となる。",
-          "社会的な脆弱性を含む概念である。",
-          "ロコモ度には5段階がある。",
-          "診断には筋力測定が必須である。",
-          "ロコトレでは閉眼でスクワットを行う。"
+          "洗髪は両手で一気に行う。",
+          "靴下は立ったまま前かがみで履く。",
+          "上着は前開きのものを選ぶ。",
+          "重い物は息を止めて持ち上げる。",
+          "階段は息を吸いながら上る。"
         ],
-        "answer": "1",
+        "answer": "3",
         "choiceExplanations": [
-          "1．〇　サルコペニア（筋肉量・筋力の低下）は、ロコモティブシンドロームの一因となる。〇",
-          "2．×　社会的な脆弱性を含む概念は、ロコモではなくフレイルである。×",
-          "3．×　ロコモ度は、5段階ではなく3段階（1・2・3）である。×",
-          "4．×　診断には、筋力測定ではなく立ち上がりテストなどを用い筋力測定は必須ではない。×",
-          "5．×　ロコトレは、閉眼ではなく開眼でのスクワット・片足立ちを行う。×"
+          "1．×　両腕を上げ続けると息切れしやすい。片手ずつ、休みを入れながら行う。×",
+          "2．×　前かがみは横隔膜の動きを妨げる。いすに座り、足を組んで履くなどの工夫をする。×",
+          "3．〇　かぶりの服は両腕を上げる必要がある。前開きの服なら腕を高く上げずに着られる。〇",
+          "4．×　息こらえは息切れを強める。息を吐きながら動作する。×",
+          "5．×　階段は息を吐きながら上り、止まって吸う。×"
         ]
       }
     }
@@ -167902,34 +167902,34 @@
   },
   {
     "id": "61A-40",
-    "text": "BBS で正しいのはどれか。",
+    "text": "Hoehn & Yahr の重症度分類ステージⅡと判断する症状はどれか。",
     "choices": [
-      "16 項目からなる。",
-      "1 ～ 4 の 4 段階評価である。",
-      "評価項目には 4 m 歩行時間が含まれる。",
-      "評価項目にはタンデム立位保持が含まれる。",
-      "転倒リスクを示すカットオフ値は 56 点である。"
+      "四肢の拘縮",
+      "頻回の転倒",
+      "起立性低血圧",
+      "両上肢の固縮",
+      "Romberg 徴候"
     ],
     "explanations": [
-      "BBS (Berg Balance Scale) は14項目からなります。",
-      "各項目は0～4点の5段階評価です。",
-      "静的・動的バランス検査であり、歩行速度などの時間計測項目は含まれません。",
-      "評価項目に「継ぎ足立位（タンデム立位）」が含まれています。",
-      "満点が56点であり、カットオフ値は一般的に45点前後とされます。"
+      "拘縮はステージを分ける基準ではない。",
+      "転倒をくり返すのは姿勢反射障害がある状態で、ステージⅢ以降と判断する。",
+      "起立性低血圧は自律神経症状として現れるが、ステージを分ける基準ではない。",
+      "症状が両側にみられ、バランス障害がない段階がステージⅡである。両上肢の固縮はこれに当てはまる。",
+      "Romberg 徴候は脊髄後索などの深部感覚障害でみられるもので、ステージの基準ではない。"
     ],
-    "field": "評価",
+    "field": "中枢",
     "category": "専門",
     "examSession": "第61回AM",
     "accuracyRate": 91.0,
     "lastSyncedAt": "2026-02-25T01:14:28.297Z",
     "answer": "4",
-    "explanation": "BBS（Berg Balance Scale）：バランス評価尺度で14項目・0〜4点の5段階（0〜56点満点）。転倒リスクのカットオフ値は45点以下（56点は満点）。評価項目にはタンデム立位保持が含まれる。4m歩行はTUGや10m歩行テストで評価（BBSには含まれない）。",
+    "explanation": "Hoehn & Yahr の重症度分類：ステージⅠは症状が片側だけ、Ⅱは両側にあるがバランス障害はない、Ⅲは姿勢反射障害が加わるが日常生活は自立、Ⅳは介助が必要だが立位・歩行はどうにか可能、Ⅴは車椅子またはベッドの生活で全面的な介助が必要。",
     "choiceExplanations": [
-      "1．×　BBS（Berg Balance Scale）は14項目からなり、16項目は誤り。×",
-      "2．×　BBSは各項目0〜4点の5段階評価であり、1〜4の4段階は誤り。×",
-      "3．×　4m歩行時間はBBSの評価項目に含まれない。×",
-      "4．〇　タンデム立位保持はBBSの評価項目（item13）に含まれるため正しい。〇",
-      "5．×　BBSの転倒リスクを示すカットオフ値は45点以下とされ、56点は満点であり誤り。×"
+      "1．×　拘縮はステージを分ける基準ではない。×",
+      "2．×　転倒をくり返すのは姿勢反射障害がある状態で、ステージⅢ以降と判断する。×",
+      "3．×　起立性低血圧は自律神経症状として現れるが、ステージを分ける基準ではない。×",
+      "4．〇　症状が両側にみられ、バランス障害がない段階がステージⅡである。両上肢の固縮はこれに当てはまる。〇",
+      "5．×　Romberg 徴候は脊髄後索などの深部感覚障害でみられるもので、ステージの基準ではない。×"
     ],
     "references": [
       {
@@ -167937,53 +167937,53 @@
         "series": "標準理学療法学",
         "publisher": "医学書院",
         "year": "2023",
-        "page": "36"
+        "page": "226"
       },
       {
         "book": "病態運動学",
         "series": "標準理学療法学",
         "publisher": "医学書院",
         "year": "2023",
-        "page": "77"
+        "page": "33"
       },
       {
         "book": "運動学",
         "series": "標準理学療法学・作業療法学",
         "publisher": "医学書院",
         "year": "2023",
-        "page": "50"
+        "page": "282"
       }
     ],
-    "explanationCreatedAt": "2026-06-13T15:59:55.202734+00:00",
+    "explanationCreatedAt": "2026-12-15T21:01:42",
     "new_fields": [
-      "③理学療法評価学"
+      "②中枢神経障害"
     ],
     "new_sub_fields": [
-      "バランス・歩行評価"
+      "変性疾患"
     ],
     "_orig_field": [
-      "③理学療法評価学"
+      "②中枢神経障害"
     ],
     "_orig_sub": [
-      "バランス・歩行・姿勢評価"
+      "パーキンソン病"
     ],
     "ai_materials": {
       "similar_question": {
-        "text": "BBSで正しいのはどれか。",
+        "text": "Parkinson 病で、Hoehn & Yahr の重症度分類ステージⅢから加わるのはどれか。",
         "choices": [
-          "16項目からなる。",
-          "1〜4の4段階評価である。",
-          "評価項目には4m歩行時間が含まれる。",
-          "転倒リスクを示すカットオフ値は45点以下である。",
-          "評価項目に閉眼立位保持は含まれない。"
+          "片側だけの振戦",
+          "両側の筋強剛",
+          "姿勢反射障害",
+          "立位保持不能",
+          "全面的な介助"
         ],
-        "answer": "4",
+        "answer": "3",
         "choiceExplanations": [
-          "1．×　BBSは、16項目ではなく14項目からなる。×",
-          "2．×　BBSは、1〜4の4段階ではなく0〜4点の5段階評価である。×",
-          "3．×　BBSの評価項目には、4m歩行時間は含まれない。×",
-          "4．〇　転倒リスクを示すカットオフ値は、45点以下である。〇",
-          "5．×　BBSの評価項目には、タンデム立位保持などバランス項目が含まれる（閉眼立位保持は含まれないという記述自体はここでは扱わない）。×"
+          "1．×　症状が片側だけなのはステージⅠである。×",
+          "2．×　症状が両側になるのはステージⅡからである。×",
+          "3．〇　ステージⅢでは姿勢反射障害が加わり、転びやすくなる。日常生活は自立している。〇",
+          "4．×　介助なしでは立てず、車椅子やベッドの生活になるのはステージⅤである。×",
+          "5．×　全面的に介助が必要なのはステージⅤである。×"
         ]
       }
     }
@@ -173678,13 +173678,13 @@
     "lastSyncedAt": "2026-02-25T01:23:48.929Z",
     "imageData": "data:image/webp;base64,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",
     "answer": "3",
-    "explanation": "肩関節屈曲のROM測定（1995年基準）：肩関節屈曲の測定は座位または立位（背臥位ではない）。参考可動域は180度。基本軸は体幹（肩峰を通る床への垂直線）。移動軸は上腕骨（橈骨茎状突起と肘頭を結ぶ線ではなく上腕骨）。肩甲骨が前方突出（前傾・挙上）すると誤って大きく計測されるため注意が必要。",
+    "explanation": "肩関節水平屈曲（水平内転）の測定：肩関節を 90 度外転位として測る。基本軸は肩峰を通る矢状面への垂直線、移動軸は上腕骨、参考可動域は 135 度（水平伸展は 30 度）。肩甲骨の前方突出による代償に注意する。",
     "choiceExplanations": [
-      "1．×　肩関節外転の検査肢位は座位または立位であり、側臥位は誤り。×",
-      "2．×　肩関節外転の参考可動域は180度であり、150度は誤り。×",
-      "3．〇　肩関節外転の測定では肩甲骨の前方突出などの代償運動に注意する必要があるため正しい。〇",
-      "4．×　肩関節外転の移動軸は上腕骨であり、橈骨茎状突起と肩峰を結ぶ線とするのは誤り。×",
-      "5．×　肩関節外転の基本軸は肩峰を通る床への垂直線であり、烏口突起を通る線とするのは誤り。×"
+      "1．×　水平屈曲の測定に、側臥位という決まりはない。座位または立位で測ることが多い。×",
+      "2．×　水平屈曲（水平内転）の参考可動域は 135 度である。×",
+      "3．〇　肩甲骨が前方へ突出すると、肩甲帯の動きが加わって実際より大きく測定される。代償として注意が必要である。〇",
+      "4．×　移動軸は上腕骨である。×",
+      "5．×　基本軸は、肩峰を通る矢状面への垂直線である。烏口突起ではない。×"
     ],
     "references": [
       {
@@ -173709,7 +173709,7 @@
         "page": "34"
       }
     ],
-    "explanationCreatedAt": "2026-06-13T16:08:49.413169+00:00",
+    "explanationCreatedAt": "2026-12-15T21:01:42",
     "new_fields": [
       "③理学療法評価学"
     ],
@@ -173724,21 +173724,21 @@
     ],
     "ai_materials": {
       "similar_question": {
-        "text": "関節可動域測定法（日本整形外科学会・日本リハビリテーション医学会基準1995年）に基づく肩関節屈曲の測定で正しいのはどれか。",
+        "text": "関節可動域測定法（日本整形外科学会、日本リハビリテーション医学会基準 1995 年）における肩関節水平伸展で正しいのはどれか。",
         "choices": [
-          "検査肢位は側臥位である。",
-          "参考可動域は150度である。",
-          "肩甲骨の前方突出（代償運動）に注意する。",
-          "移動軸は橈骨茎状突起と肩峰を結ぶ線である。",
-          "基本軸は烏口突起を通る矢状面への垂直線である。"
+          "参考可動域は 30 度である。",
+          "移動軸は橈骨である。",
+          "基本軸は胸骨である。",
+          "肩関節 45 度外転位で測定する。",
+          "肘関節 90 度屈曲位で測定しなければならない。"
         ],
-        "answer": "3",
+        "answer": "1",
         "choiceExplanations": [
-          "1．×　検査肢位は、側臥位ではなく座位または立位である。×",
-          "2．×　参考可動域は、150度ではなく180度である。×",
-          "3．〇　測定時には、肩甲骨の前方突出（代償運動）に注意する必要がある。〇",
-          "4．×　移動軸は、橈骨茎状突起と肩峰の線ではなく上腕骨である。×",
-          "5．×　基本軸は、烏口突起を通る線ではなく肩峰を通る床への垂直線である。×"
+          "1．〇　水平伸展（水平外転）の参考可動域は 30 度、水平屈曲は 135 度である。〇",
+          "2．×　移動軸は上腕骨である。×",
+          "3．×　基本軸は、肩峰を通る矢状面への垂直線である。×",
+          "4．×　肩関節を 90 度外転位として測定する。×",
+          "5．×　そのような決まりはない。移動軸は上腕骨である。×"
         ]
       }
     }
