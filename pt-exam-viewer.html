@@ -5660,7 +5660,7 @@
             <div class="answer-label">正答</div>
             ${modalIsExcluded
               ? `<div class="answer-value excl-none">採点対象から除外（正答なし）</div>
-                 <div class="answer-text"><small>元の想定正答：${esc(answerLabel)}番　${esc(answerTexts.join('・'))}</small></div>`
+                 ${answerLabel ? `<div class="answer-text"><small>元の想定正答：${esc(answerLabel)}番　${esc(answerTexts.join('・'))}</small></div>` : ''}`
               : `<div class="answer-value">${esc(answers.join('・'))}</div>
                  <div class="answer-text">${esc(answerTexts.join('・'))}</div>`
             }
@@ -5989,7 +5989,7 @@
         const origTexts = wAnswers.map(a => ch[parseInt(a)-1]||'').filter(Boolean).join('・');
         parts.push(pEl(
           rEl('⚠ 採点対象から除外（正答なし）　採点除外（全員得点）', {b:true, col:'B45309', sz:21}) +
-          rEl('　元の想定正答：' + origAns + '番　' + origTexts, {col:'92400E', sz:21}),
+          (origAns ? rEl('　元の想定正答：' + origAns + '番　' + origTexts, {col:'92400E', sz:21}) : ''),
           {fill:'FFFBEB', bl:{sz:18,c:'F59E0B'}, sb:40, sa:40, ind:80}
         ));
         if (q.excludedReason) {
@@ -6540,7 +6540,7 @@ ${imgRelXml}
             const origAns   = pdfAnswers.join('・');
             const origTexts = pdfAnswers.map(a => choices[parseInt(a)-1]||'').filter(Boolean).join('・');
             const reasonPart = q.excludedReason ? `<div class="ans-reason">【理由】${_e(q.excludedReason)}</div>` : '';
-            ansHtml = `<div class="ans excl">⚠ 採点対象から除外（正答なし）　採点除外（全員得点）<span class="orig-ans">　元の想定正答：${_e(origAns)}番　${_e(origTexts)}</span></div>${reasonPart}`;
+            ansHtml = `<div class="ans excl">⚠ 採点対象から除外（正答なし）　採点除外（全員得点）${origAns ? `<span class="orig-ans">　元の想定正答：${_e(origAns)}番　${_e(origTexts)}</span>` : ''}</div>${reasonPart}`;
           } else if (q.answer) {
             // 最終正解（acceptedAnswersの和集合 or answer）
             const pdfDisplay = (pdfIsMulti && q.acceptedAnswers && q.acceptedAnswers.length > 0)
@@ -7225,7 +7225,7 @@ ${tables}
         resultEl.innerHTML = `
           <div class="expln-answer-label">正答</div>
           <div class="expln-answer-value excl-none">採点対象から除外（正答なし）</div>
-          <div class="expln-ans-original">元の想定正答：${esc(origAns)}番　${esc(origTexts)}</div>
+          ${origAns ? `<div class="expln-ans-original">元の想定正答：${esc(origAns)}番　${esc(origTexts)}</div>` : ''}
           <div class="expln-accuracy excl-rate">採点除外（全員得点）</div>
           ${exclNote}`;
       } else {
